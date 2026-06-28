@@ -1,0 +1,29 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "gravity_changer.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "DirectionMixin",
+    "EntityAccessor",
+    "EntityCollisionContextMixin",
+    "EntityMixin",
+    "LivingEntityMixin",
+    "PlayerListMixin",
+    "PlayerMixin",
+    "ServerGamePacketListenerImplMixin",
+    "fall_distance.ServerPlayerMixin_FallDistance"
+  ],
+  "client": [
+    "client.CameraMixin",
+    "client.ClientPacketListenerMixin",
+    "client.EntityRenderDispatcherMixin",
+    "client.EntityRenderStateMixin",
+    "client.GameRendererMixin",
+    "client.LocalPlayerEntityMixin",
+    "client.ScreenEffectRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

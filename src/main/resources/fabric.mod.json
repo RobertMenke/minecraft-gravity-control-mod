@@ -1,0 +1,53 @@
+{
+	"schemaVersion": 1,
+	"id": "random_gravity",
+	"version": "${version}",
+	"name": "Random Gravity",
+	"description": "Randomizes an objective gravity direction for all players on a timer, with full view + control reorientation. Includes a ported, slimmed-down Gravity Changer engine.",
+	"authors": [
+		"Robert Menke",
+		"Gravity Changer engine: Gaider10, Fusion Flux, qouteall, CyborgCabbage, NightEpiphany"
+	],
+	"contact": {
+		"homepage": "https://github.com/RobertMenke/minecraft-gravity-control-mod",
+		"sources": "https://github.com/RobertMenke/minecraft-gravity-control-mod",
+		"issues": "https://github.com/RobertMenke/minecraft-gravity-control-mod/issues"
+	},
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"gravity_changer.GravityChangerMod",
+			"randomgravity.RandomGravityMod"
+		],
+		"cardinal-components": [
+			"gravity_changer.GravityChangerComponents"
+		]
+	},
+	"mixins": [
+		"gravity_changer.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.16.10",
+		"minecraft": "~1.21.10",
+		"java": ">=21",
+		"fabric-api": "*",
+		"cardinal-components-base": "*",
+		"cardinal-components-entity": "*"
+	},
+	"suggests": {
+		"sodium": "*",
+		"lithium": "*"
+	},
+	"accessWidener": "gc.accesswidener",
+	"custom": {
+		"cardinal-components": [
+			"gravity_changer:gravity_data",
+			"gravity_changer:dimension_data"
+		],
+		"lithium:options": {
+			"mixin.entity.collisions": false,
+			"mixin.entity.fast_suffocation_check": false
+		}
+	}
+}

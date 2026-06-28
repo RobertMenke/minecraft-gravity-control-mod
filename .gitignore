@@ -1,0 +1,23 @@
+# Gradle / Loom
+.gradle/
+build/
+run/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# Nix / direnv
+.direnv/
+result
+result-*
+
+# Claude Code (local tool config)
+.claude/
+
+# OS
+.DS_Store
