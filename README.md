@@ -116,6 +116,16 @@ control behavior could not be exercised here):
   the game** — it just won't take effect.
 
 **Re-added for 1.21.10 (best-effort, needs in-game confirmation):**
+- ⏳ **Smooth ~0.5s transition.** Gravity changes ease in over `config.rotationTime`
+  (500 ms) instead of snapping. The camera animation had been computing its timeline
+  from `getFrameTimeNs()` (nanoseconds) instead of a 0–1 partial tick, which made it
+  "finish" instantly — fixed in `CameraMixin`.
+- 🧱 **Better non-cube-block collision.** Stairs/slabs/fences/walls/trapdoors choose
+  their collision shape via `EntityCollisionContext#isAbove`, which depends on the
+  entity's `entityBottom`. That value was being left in world space (the redirect
+  targeted a constructor that no longer exists in 1.21.10), so partial blocks misbehaved
+  under rotated gravity. The redirect now targets the current constructor and is verified
+  to apply. Some residual jitter may remain (see limitations).
 - 🪂 **Elytra flight now follows the current gravity.** In 1.21.10 the glide physics
   moved out of `travel()` into `LivingEntity#updateFallFlyingMovement`, so the look
   vector wasn't being reoriented while gliding. The look vector is now rotated into
@@ -138,6 +148,10 @@ control behavior could not be exercised here):
   config GUI) were intentionally removed to keep the port small.
 - Rotated entities' name tags tilt with the body, and entity shadows use the vanilla
   (flat) projection rather than a gravity-aware one.
+- Walking over non-cube blocks (stairs/slabs/fences) under sideways gravity is improved
+  but may still jitter in spots — Minecraft's step-up and `VoxelShape` collision are
+  axis-aligned, so transforming them into an arbitrary gravity frame can't be made
+  perfectly seamless.
 
 ### If something doesn't work in-game
 

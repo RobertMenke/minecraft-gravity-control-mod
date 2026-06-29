@@ -27,13 +27,18 @@ public abstract class EntityCollisionContextMixin {
     @Final
     private double entityBottom;
     
+    // 1.21.10: the single-arg EntityCollisionContext(Entity) constructor is gone; the
+    // entityBottom is now computed in EntityCollisionContext(Entity, boolean, boolean).
+    // Without this redirect, entityBottom stays in world space and isAbove() (which drives
+    // fence/wall/trapdoor/slab collision shapes) returns wrong results under rotated gravity.
     @Redirect(
-        method = "<init>(Lnet/minecraft/world/entity/Entity;)V",
+        method = "<init>(Lnet/minecraft/world/entity/Entity;ZZ)V",
         at = @At(
             value = "INVOKE",
             target = "Lnet/minecraft/world/entity/Entity;getY()D",
             ordinal = 0
-        )
+        ),
+        require = 1
     )
     private static double redirect_init_getY_0(Entity entity) {
         Direction gravityDirection = GravityChangerAPI.getGravityDirection(entity);

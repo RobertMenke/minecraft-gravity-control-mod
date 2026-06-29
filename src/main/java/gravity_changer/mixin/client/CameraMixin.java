@@ -58,8 +58,9 @@ public abstract class CameraMixin {
             return;
         }
         
-        float partialTick = Minecraft.getInstance().getFrameTimeNs();
-        long timeMs = focusedEntity.level().getGameTime() * 50 + (long) (partialTick * 50);
+        // Use the camera's partial-tick fraction (0..1), NOT getFrameTimeNs() (nanoseconds),
+        // otherwise timeMs jumps far past the animation end and the rotation snaps instantly.
+        long timeMs = focusedEntity.level().getGameTime() * 50 + (long) (tickDelta * 50);
         animation.update(timeMs);
         if (gravityDirection == Direction.DOWN && !animation.isInAnimation()) {
             original.call(this, x, y, z);
@@ -107,7 +108,7 @@ public abstract class CameraMixin {
             if (gravityDirection == Direction.DOWN && !animation.isInAnimation()) {
                 return;
             }
-            float partialTick = Minecraft.getInstance().getFrameTimeNs();
+            float partialTick = Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(true);
             long timeMs = entity.level().getGameTime() * 50 + (long) (partialTick * 50);
             Quaternionf rotation = new Quaternionf(animation.getCurrentGravityRotation(gravityDirection, timeMs));
             rotation.conjugate();
